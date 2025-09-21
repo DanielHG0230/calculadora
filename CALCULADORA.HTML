@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora Básica</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #333;
+    }
+    .calculadora {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .operacion {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    input {
+      width: 60px;
+      height: 40px;
+      text-align: center;
+      font-size: 18px;
+    }
+    /* 🚫 Quitar flechitas de los inputs tipo number */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield; /* Firefox */
+    }
+
+    .simbolo {
+      width: 40px;
+      text-align: center;
+      font-size: 24px;
+    }
+    .botones {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-left: 20px;
+    }
+    button {
+      width: 60px;
+      height: 40px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .resultado {
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Calculadora</h1> <!-- 🔹 Título agregado -->
+  
+  <div class="calculadora">
+    <div style="display:flex; align-items:center;">
+      <div class="operacion">
+        <div>
+          <label>Primer número</label><br>
+          <input type="number" id="num1">
+        </div>
+
+        <div class="simbolo" id="simbolo">?</div>
+
+        <div>
+          <label>Segundo número</label><br>
+          <input type="number" id="num2">
+        </div>
+      </div>
+
+      <div class="botones">
+        <button id="suma">+</button>
+        <button id="resta">-</button>
+        <button id="multiplicacion">*</button>
+        <button id="division">/</button>
+        <button id="porcentaje">%</button>
+        <button id="potencia">xⁿ</button>
+      </div>
+    </div>
+
+    <div class="resultado" id="resultado">El resultado es: </div>
+  </div>
+
+  <script>
+    const getValores = () => {
+      const n1 = parseFloat(document.getElementById("num1").value) || 0;
+      const n2 = parseFloat(document.getElementById("num2").value) || 0;
+      return [n1, n2];
+    };
+
+    const mostrarResultado = (res, simbolo) => {
+      document.getElementById("resultado").textContent = "El resultado es: " + res;
+      document.getElementById("simbolo").textContent = simbolo;
+    };
+
+    document.getElementById("suma").addEventListener("click", () => {
+      const [n1, n2] = getValores();
+      mostrarResultado(n1 + n2, "+");
+    });
+
+    document.getElementById("resta").addEventListener("click", () => {
+      const [n1, n2] = getValores();
+      mostrarResultado(n1 - n2, "-");
+    });
+
+    document.getElementById("multiplicacion").addEventListener("click", () => {
+      const [n1, n2] = getValores();
+      mostrarResultado(n1 * n2, "*");
+    });
+
+    document.getElementById("division").addEventListener("click", () => {
+      const [n1, n2] = getValores();
+      mostrarResultado(n2 !== 0 ? n1 / n2 : "Error: división entre 0", "/");
+    });
+
+    document.getElementById("porcentaje").addEventListener("click", () => {
+      const [n1, n2] = getValores();
+      mostrarResultado((n1 / 100) * n2, "%");
+    });
+
+    document.getElementById("potencia").addEventListener("click", () => {
+      const [n1, n2] = getValores();
+      mostrarResultado(n1 ** n2, "xⁿ");
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
